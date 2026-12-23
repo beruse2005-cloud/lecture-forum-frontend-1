@@ -2,7 +2,15 @@ import { Link, useSearchParams } from "react-router";
 import { useEffect, useState } from "react";
 import type { Inquiry } from "../../../types/inquiry.type.ts";
 import inquiryApi from "../../../api/user/inquiryApi.ts";
-import { BoardTable, BoardTd, BoardTh, BoardWrapper, PostContainer, PostPageHeader, PostTitle } from "../../../styles/PostStyles.tsx";
+import {
+    BoardTable,
+    BoardTd,
+    BoardTh,
+    BoardWrapper,
+    PostContainer,
+    PostPageHeader,
+    PostTitle,
+} from "../../../styles/PostStyles.tsx";
 import Button from "../../../components/common/button/Button.tsx";
 import Pagination from "../../../components/common/pagination/Pagination.tsx";
 
@@ -53,41 +61,39 @@ function InquiryListPage() {
             <BoardWrapper>
                 <BoardTable>
                     <thead>
-                    <tr>
-                        <BoardTh $width={"10%"}>번호</BoardTh>
-                        <BoardTh>제목</BoardTh>
-                        <BoardTh $width={"20%"}>작성일</BoardTh>
-                        <BoardTh $width={"15%"}>답변유무</BoardTh>
-                    </tr>
+                        <tr>
+                            <BoardTh $width={"10%"}>번호</BoardTh>
+                            <BoardTh>제목</BoardTh>
+                            <BoardTh $width={"20%"}>작성일</BoardTh>
+                            <BoardTh $width={"15%"}>답변유무</BoardTh>
+                        </tr>
                     </thead>
                     <tbody>
-                    {list.length === 0 && (
-                        <tr>
-                            <BoardTd colSpan={4}>아직 작성된 게시글이 없습니다.</BoardTd>
-                        </tr>
-                    )}
-                    {list.map(item => (
-                        <tr key={item.id}>
-                            <BoardTd>{item.id}</BoardTd>
-                            <BoardTd className={"title-cell"}>
-                                <Link to={`/mypage/inquiry/${item.id}`}>
-                                    {item.title}
-                                </Link>
-                            </BoardTd>
-                            <BoardTd>
-                                {/*
+                        {list.length === 0 && (
+                            <tr>
+                                <BoardTd colSpan={4}>아직 작성된 게시글이 없습니다.</BoardTd>
+                            </tr>
+                        )}
+                        {list.map(item => (
+                            <tr key={item.id}>
+                                <BoardTd>{item.id}</BoardTd>
+                                <BoardTd className={"title-cell"}>
+                                    <Link to={`/mypage/inquiry/${item.id}`}>{item.title}</Link>
+                                </BoardTd>
+                                <BoardTd>
+                                    {/*
                                          Date 클래스의 메서드 중 toLocaleString()
                                          .toLocaleString(해당 지역, 옵션 객체)
                                      */}
-                                {new Date(item.createdAt).toLocaleString("ko-KR", {
-                                    year: "numeric",
-                                    month: "2-digit",
-                                    day: "2-digit",
-                                })}
-                            </BoardTd>
-                            <BoardTd>{item.answer && "답변완료"}</BoardTd>
-                        </tr>
-                    ))}
+                                    {new Date(item.createdAt).toLocaleString("ko-KR", {
+                                        year: "numeric",
+                                        month: "2-digit",
+                                        day: "2-digit",
+                                    })}
+                                </BoardTd>
+                                <BoardTd>{item.answer && "답변완료"}</BoardTd>
+                            </tr>
+                        ))}
                     </tbody>
                 </BoardTable>
             </BoardWrapper>
