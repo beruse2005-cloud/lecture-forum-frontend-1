@@ -1,5 +1,5 @@
 import { useNavigate, useParams } from "react-router";
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { Post, Vote } from "../../../types/post.type.ts";
 import postApi from "../../../api/user/postApi.ts";
 import {
@@ -14,7 +14,7 @@ import { AdminButtonGroup } from "../../../styles/AdminStyles.tsx";
 import Button from "../../../components/common/button/Button.tsx";
 import { useAuthStore } from "../../../stores/authStore.ts";
 import PostVote from "../../../components/post/PostVote.tsx";
-import PostReply from "../../../components/post/postReply.tsx";
+import PostReply from "../../../components/post/PostReply.tsx";
 
 function PostDetailPage() {
     // 글 상세 화면
@@ -25,7 +25,7 @@ function PostDetailPage() {
     const [post, setPost] = useState<Post | null>(null);
     const [vote, setVote] = useState<Vote | null>(null);
 
-    const loadPost = async () => {
+    const loadPost = useCallback(async () => {
         const parseId = Number(id);
         if (isNaN(parseId)) return;
 
@@ -37,7 +37,7 @@ function PostDetailPage() {
             console.log(error);
             alert("게시글을 불러오는데 실패했습니다.");
         }
-    };
+    }, [id]);
 
     useEffect(() => {
         loadPost().then(() => {});
@@ -108,7 +108,7 @@ function PostDetailPage() {
                     )}
                 </AdminButtonGroup>
 
-                <PostReply postId={post.id}/>
+                <PostReply postId={post.id} />
             </DetailWrapper>
         </PostContainer>
     );
